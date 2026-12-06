@@ -34,6 +34,9 @@
       color: var(--text);
       line-height: 1.45;
       font-size: 14px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -100,8 +103,10 @@
 
     main {
       max-width: 1520px;
+      width: 100%;
       margin: 20px auto;
-      padding: 0 20px 40px;
+      padding: 0 20px 30px;
+      flex: 1;
     }
 
     /* Dropzone / Loader */
@@ -373,6 +378,15 @@
       word-break: break-word;
     }
 
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
     @media (max-width: 700px) {
       .charts-grid { grid-template-columns: 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
@@ -630,6 +644,10 @@
     </div>
   </main>
 
+  <footer>
+    <strong>Розробник Анатолій Юрченко</strong>
+  </footer>
+
   <!-- Detail Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
@@ -704,12 +722,10 @@
 
     function extractBaseSubstances(aiStr) {
       if (!aiStr) return [];
-      // Split by '+' or ';' and extract substance name before comma or digits
       return aiStr
         .split(/\+|;/)
         .map(part => {
           let p = part.trim();
-          // Remove concentrations like ", 480 г/л" or "500 г/кг"
           p = p.split(',')[0].replace(/\d+[\.,]?\d*\s*(г\/л|г\/кг|%|мл\/л|г\/т).*$/i, '').trim();
           p = p.replace(/^[\(\[]+|[\)\]]+$/g, '').trim();
           if (p.length < 3) return '';
@@ -729,7 +745,6 @@
           const fullName = cleanStr(r['name']);
           if (!fullName && !r['registration_number']) continue;
 
-          // Separate trade name and active ingredient inside (...)
           let tradeName = fullName;
           let activeIngredient = '';
           const match = fullName.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
@@ -828,7 +843,6 @@
         }
       }
 
-      // Build searchable blob for fast filtering
       for (const rec of records) {
         rec._search = [
           rec.regNumber, rec.series, rec.tradeName, rec.activeIngredient,
@@ -848,7 +862,6 @@
       document.getElementById('datasetInfo').textContent =
         `Джерело: ${sourceLabel} • Завантажено ${records.length.toLocaleString('uk-UA')} записів • Актуальність статусів на ${TODAY_ISO}`;
 
-      // Populate type filter
       const types = [...new Set(records.map(r => r.type))].sort();
       const fType = document.getElementById('fType');
       fType.innerHTML = '<option value="all">Усі типи</option>' +
@@ -1025,7 +1038,6 @@
     function renderCharts() {
       const data = STATE.filtered;
 
-      // 1. Registrations by Year
       const yearMap = {};
       data.forEach(r => { if (r.regYear) yearMap[r.regYear] = (yearMap[r.regYear] || 0) + 1; });
       const years = Object.keys(yearMap).sort();
@@ -1039,7 +1051,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // 2. Types
       const typeMap = {};
       data.forEach(r => { typeMap[r.type] = (typeMap[r.type] || 0) + 1; });
       const typeEntries = Object.entries(typeMap).sort((a, b) => b[1] - a[1]);
@@ -1056,7 +1067,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
       });
 
-      // 3. Top Applicants
       const appMap = {};
       data.forEach(r => {
         const short = r.applicant.split(',')[0].trim();
@@ -1073,7 +1083,6 @@
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // 4. Top Substances
       const subMap = {};
       data.forEach(r => r.substances.forEach(s => { subMap[s] = (subMap[s] || 0) + 1; }));
       const topSubs = Object.entries(subMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
@@ -1087,7 +1096,6 @@
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // 5. Hazard Classes
       const clsCounts = ['1','2','3','4'].map(c => data.filter(r => r.hazardClass === c).length);
       destroyChart('chartClasses');
       STATE.charts.chartClasses = new Chart(document.getElementById('chartClasses'), {
@@ -1099,7 +1107,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // 6. Expiration Forecast (Active only)
       const expMap = {};
       data.filter(r => r.status === 'active' && r.expYear).forEach(r => {
         expMap[r.expYear] = (expMap[r.expYear] || 0) + 1;
