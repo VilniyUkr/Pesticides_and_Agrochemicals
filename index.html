@@ -109,6 +109,22 @@
       flex: 1;
     }
 
+    /* Print-only summary header */
+    #printHeader {
+      display: none;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #0f172a;
+    }
+    #printHeader h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    #printHeader .print-meta {
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
     /* Dropzone / Loader */
     #loaderBanner {
       background: var(--surface);
@@ -233,6 +249,11 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
       gap: 10px;
+    }
+    .filter-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     /* Table */
@@ -361,6 +382,11 @@
       top: 0;
       background: var(--surface);
     }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .modal-body { padding: 18px 20px; }
     .detail-grid {
       display: grid;
@@ -391,6 +417,114 @@
       .charts-grid { grid-template-columns: 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
     }
+
+    /* --- PRINT STYLES --- */
+    @media print {
+      @page {
+        size: auto;
+        margin: 12mm;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 11px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header,
+      #loaderBanner,
+      .tabs,
+      .filters-card,
+      .pagination,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #printHeader {
+        display: block !important;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .kpi-card {
+        padding: 8px 10px;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+      .kpi-value { font-size: 1.15rem; }
+      .table-card, .chart-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .table-wrap { overflow: visible !important; }
+      table { page-break-inside: auto; }
+      thead { display: table-header-group; }
+      tr { page-break-inside: avoid; break-inside: avoid; }
+      thead th, tbody td {
+        padding: 6px 7px;
+        font-size: 10px;
+        border: 1px solid #cbd5e1;
+      }
+      .truncate {
+        max-width: none;
+        display: block;
+        -webkit-line-clamp: unset;
+        overflow: visible;
+      }
+      .charts-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .chart-card { break-inside: avoid; page-break-inside: avoid; }
+      .chart-box { height: 240px; }
+      footer {
+        margin-top: 16px;
+        padding: 10px 0 0;
+        border-top: 1px solid #cbd5e1;
+        background: #fff;
+        font-size: 10px;
+      }
+
+      /* Print ONLY the opened modal card */
+      body.print-modal main,
+      body.print-modal footer {
+        display: none !important;
+      }
+      body.print-modal .modal-backdrop {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      body.print-modal .modal {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: visible !important;
+      }
+      body.print-modal .modal-header {
+        position: static !important;
+        padding: 0 0 12px 0;
+      }
+      body.print-modal .modal-actions {
+        display: none !important;
+      }
+      body.print-modal .modal-body {
+        padding: 14px 0 0 0;
+      }
+      body.print-modal .detail-grid {
+        grid-template-columns: 180px 1fr;
+        gap: 8px 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -403,6 +537,7 @@
       <div class="header-actions">
         <label class="btn btn-outline" for="fileInput">📂 Завантажити .xlsx</label>
         <input type="file" id="fileInput" accept=".xlsx,.xls" hidden />
+        <button class="btn btn-outline" id="btnPrint" disabled>🖨 Друк</button>
         <button class="btn btn-outline" id="btnExportXlsx" disabled>⬇ Excel (.xlsx)</button>
         <button class="btn btn-outline" id="btnExportCsv" disabled>⬇ CSV</button>
       </div>
@@ -410,6 +545,11 @@
   </header>
 
   <main>
+    <div id="printHeader">
+      <h2 id="printTitle">Реєстр пестицидів та агрохімікатів України</h2>
+      <div class="print-meta" id="printMeta"></div>
+    </div>
+
     <div id="loaderBanner">
       <h2 id="loaderTitle">Завантаження бази даних реєстру (`file.xlsx`)...</h2>
       <p id="loaderDesc">Якщо ви відкрили файл локально без веб-сервера, перетягніть <strong>file.xlsx</strong> сюди або натисніть кнопку нижче.</p>
@@ -531,7 +671,10 @@
         </div>
         <div class="filter-footer">
           <span id="filterSummary" style="color:var(--muted); font-weight:500;">Знайдено записів: 0</span>
-          <button class="btn btn-light" id="btnResetFilters">↺ Скинути фільтри</button>
+          <div class="filter-footer-actions">
+            <button class="btn btn-primary" id="btnPrintSelection">🖨 Друкувати вибірку</button>
+            <button class="btn btn-light" id="btnResetFilters">↺ Скинути фільтри</button>
+          </div>
         </div>
       </section>
 
@@ -610,7 +753,7 @@
                   <th>Усього препаратів</th>
                   <th>Дійсних</th>
                   <th>Прострочених / Анульованих</th>
-                  <th>Дія</th>
+                  <th class="no-print">Дія</th>
                 </tr>
               </thead>
               <tbody id="substancesBody"></tbody>
@@ -622,7 +765,7 @@
       <!-- TAB 4: CROP ASSISTANT -->
       <section id="tab-crops" class="tab-panel">
         <div class="table-card">
-          <div style="padding:14px 16px; border-bottom:1px solid var(--border); background:var(--surface-alt);">
+          <div class="no-print" style="padding:14px 16px; border-bottom:1px solid var(--border); background:var(--surface-alt);">
             <strong>Агрономічний підбір:</strong> оберіть культуру, тип препарату та статус <em>«Дійсний»</em> у панелі фільтрів вище — таблиця нижче показує препарати з детальними нормами витрати.
           </div>
           <div class="table-wrap">
@@ -656,7 +799,10 @@
           <h2 id="modalTitle" style="font-size:1.1rem;">Деталі препарату</h2>
           <div id="modalBadges" style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;"></div>
         </div>
-        <button class="btn btn-light" id="btnCloseModal">✕ Закрити</button>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="btnPrintModal">🖨 Друк картки</button>
+          <button class="btn btn-light" id="btnCloseModal">✕ Закрити</button>
+        </div>
       </div>
       <div class="modal-body">
         <div class="detail-grid" id="modalContent"></div>
@@ -672,10 +818,12 @@
       pageSize: 50,
       sortKey: 'regDate',
       sortDir: 'desc',
-      charts: {}
+      charts: {},
+      activeTab: 'registry'
     };
 
     const TODAY_ISO = new Date().toISOString().slice(0, 10);
+    const MAX_PRINT_ROWS = 1000;
 
     // --- Parsing & Normalization Utilities ---
     function excelDateToISO(val) {
@@ -688,7 +836,6 @@
         return isNaN(d) ? '' : d.toISOString().slice(0, 10);
       }
       let s = String(val).trim();
-      // Fix known typos in register: 31.21.2030 -> 31.12.2030
       s = s.replace(/(\d{2})\.21\.(\d{4})/, '$1.12.$2');
       if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
       const m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/);
@@ -857,6 +1004,7 @@
       STATE.raw = records;
       document.getElementById('loaderBanner').style.display = 'none';
       document.getElementById('appContent').style.display = 'block';
+      document.getElementById('btnPrint').disabled = false;
       document.getElementById('btnExportXlsx').disabled = false;
       document.getElementById('btnExportCsv').disabled = false;
       document.getElementById('datasetInfo').textContent =
@@ -901,7 +1049,7 @@
       renderTable();
       renderSubstances();
       renderCrops();
-      if (document.getElementById('tab-analytics').classList.contains('active')) {
+      if (STATE.activeTab === 'analytics') {
         renderCharts();
       }
     }
@@ -954,14 +1102,15 @@
       return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
-    function renderTable() {
+    function renderTable(printAll = false) {
       const tbody = document.getElementById('tableBody');
       const total = STATE.filtered.length;
       const totalPages = Math.max(1, Math.ceil(total / STATE.pageSize));
       if (STATE.page > totalPages) STATE.page = totalPages;
 
-      const start = (STATE.page - 1) * STATE.pageSize;
-      const slice = STATE.filtered.slice(start, start + STATE.pageSize);
+      const start = printAll ? 0 : (STATE.page - 1) * STATE.pageSize;
+      const end = printAll ? Math.min(total, MAX_PRINT_ROWS) : start + STATE.pageSize;
+      const slice = STATE.filtered.slice(start, end);
 
       tbody.innerHTML = slice.map((r, idx) => `
         <tr data-idx="${start + idx}">
@@ -1003,7 +1152,7 @@
           <td>${st.total}</td>
           <td><span class="badge badge-active">${st.active}</span></td>
           <td>${st.total - st.active}</td>
-          <td><button class="btn btn-light" onclick="filterBySubstance('${esc(name).replace(/'/g, "\\'")}')">Показати препарати →</button></td>
+          <td class="no-print"><button class="btn btn-light" onclick="filterBySubstance('${esc(name).replace(/'/g, "\\'")}')">Показати препарати →</button></td>
         </tr>
       `).join('');
     }
@@ -1014,8 +1163,8 @@
       applyFilters();
     };
 
-    function renderCrops() {
-      const slice = STATE.filtered.slice(0, 120);
+    function renderCrops(limit = 120) {
+      const slice = STATE.filtered.slice(0, limit);
       document.getElementById('cropsBody').innerHTML = slice.map((r, idx) => `
         <tr onclick="openModal(${idx})">
           <td><strong>${esc(r.tradeName)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(r.applicant.split(',')[0])}</div></td>
@@ -1130,6 +1279,73 @@
       });
     }
 
+    // --- Printing ---
+    function getActiveFiltersDescription() {
+      const parts = [];
+      const q = document.getElementById('fSearch').value.trim();
+      if (q) parts.push(`Пошук: «${q}»`);
+
+      const getSelText = id => {
+        const el = document.getElementById(id);
+        return el.value !== 'all' ? el.options[el.selectedIndex].text : '';
+      };
+
+      const st = getSelText('fStatus'); if (st) parts.push(`Статус: ${st}`);
+      const per = getSelText('fPeriod'); if (per) parts.push(`Період: ${per}`);
+      const tp = getSelText('fType'); if (tp) parts.push(`Тип: ${tp}`);
+      const cl = getSelText('fClass'); if (cl) parts.push(`Клас: ${cl}`);
+      const cr = getSelText('fCrop'); if (cr) parts.push(`Культура: ${cr}`);
+
+      const yFrom = document.getElementById('fYearFrom').value;
+      const yTo = document.getElementById('fYearTo').value;
+      if (yFrom || yTo) parts.push(`Роки: ${yFrom || '…'}–${yTo || '…'}`);
+
+      return parts.length ? parts.join(' | ') : 'Усі записи (без обмежень)';
+    }
+
+    function printCurrentView() {
+      const tabNames = {
+        registry: 'Реєстр препаратів',
+        analytics: 'Аналітика та графіки',
+        substances: 'Діючі речовини',
+        crops: 'Агрономічний підбір за культурою'
+      };
+      const nowStr = new Date().toLocaleString('uk-UA');
+      const total = STATE.filtered.length;
+      const limitNote = (STATE.activeTab === 'registry' && total > MAX_PRINT_ROWS)
+        ? ` (надруковано перші ${MAX_PRINT_ROWS.toLocaleString('uk-UA')} записів)`
+        : '';
+
+      document.getElementById('printTitle').textContent =
+        `Реєстр пестицидів та агрохімікатів — ${tabNames[STATE.activeTab] || ''}`;
+      document.getElementById('printMeta').innerHTML =
+        `<strong>Фільтри:</strong> ${esc(getActiveFiltersDescription())}<br>` +
+        `<strong>Записів у вибірці:</strong> ${total.toLocaleString('uk-UA')}${limitNote} • <strong>Дата друку:</strong> ${nowStr}`;
+
+      if (STATE.activeTab === 'registry') {
+        renderTable(true);
+      } else if (STATE.activeTab === 'crops') {
+        renderCrops(MAX_PRINT_ROWS);
+      }
+
+      document.body.classList.remove('print-modal');
+      window.print();
+    }
+
+    function printModalCard() {
+      document.body.classList.add('print-modal');
+      window.print();
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-modal');
+      if (STATE.activeTab === 'registry') {
+        renderTable(false);
+      } else if (STATE.activeTab === 'crops') {
+        renderCrops(120);
+      }
+    });
+
     // --- Modal ---
     window.openModal = function(idx) {
       const r = STATE.filtered[idx];
@@ -1195,6 +1411,7 @@
 
     // --- Events & Boot ---
     function switchTab(tabId) {
+      STATE.activeTab = tabId;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
       if (tabId === 'analytics') renderCharts();
@@ -1244,6 +1461,10 @@
       if (e.target.id === 'detailModal') e.target.classList.remove('open');
     });
 
+    document.getElementById('btnPrint').onclick = printCurrentView;
+    document.getElementById('btnPrintSelection').onclick = printCurrentView;
+    document.getElementById('btnPrintModal').onclick = printModalCard;
+
     document.getElementById('btnExportXlsx').onclick = () => exportData('xlsx');
     document.getElementById('btnExportCsv').onclick = () => exportData('csv');
 
@@ -1274,15 +1495,17 @@
       reader.readAsArrayBuffer(file);
     });
 
-    // Auto-fetch ./file.xlsx when hosted on GitHub Pages / HTTP server
-    fetch('./file.xlsx')
+    // Вкажіть точну назву вашого файлу джерела, якщо ви його перейменували:
+    const SOURCE_FILE = 'file.xlsx';
+
+    fetch(`./${encodeURIComponent(SOURCE_FILE)}`)
       .then(res => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.arrayBuffer();
       })
-      .then(buf => handleArrayBuffer(buf, 'file.xlsx (автозавантаження)'))
+      .then(buf => handleArrayBuffer(buf, `${SOURCE_FILE} (автозавантаження)`))
       .catch(() => {
-        document.getElementById('loaderTitle').textContent = 'Завантажте файл реєстру (file.xlsx)';
+        document.getElementById('loaderTitle').textContent = `Завантажте файл реєстру (${SOURCE_FILE})`;
       });
   </script>
 </body>
