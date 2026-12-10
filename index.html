@@ -81,6 +81,7 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 8px 14px;
       border-radius: 8px;
@@ -91,10 +92,13 @@
       transition: all 0.15s ease;
       background: var(--surface);
       color: var(--text);
+      text-decoration: none;
     }
 
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-info { background: var(--info); color: #fff; }
+    .btn-info:hover { background: #1d4ed8; }
     .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25); }
     .btn-outline:hover { background: rgba(255,255,255,0.2); }
     .btn-light { background: var(--surface); color: var(--text); border-color: var(--border); }
@@ -125,22 +129,177 @@
       color: #334155;
     }
 
+    /* Початкова сторінка: Інструкція + Зона завантаження */
+    .welcome-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+      align-items: stretch;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .guide-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .guide-card h2 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .guide-lead {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .step-body p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .official-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .privacy-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--info-soft);
+      color: #1e3a8a;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+    }
+
     /* Dropzone / Loader */
     #loaderBanner {
       background: var(--surface);
       border: 2px dashed #94a3b8;
       border-radius: var(--radius);
-      padding: 36px 20px;
+      padding: 32px 24px;
       text-align: center;
-      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
       transition: border-color 0.2s, background 0.2s;
+      box-shadow: var(--shadow);
     }
     #loaderBanner.dragover {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
-    #loaderBanner h2 { font-size: 1.1rem; margin-bottom: 8px; }
-    #loaderBanner p { color: var(--muted); margin-bottom: 16px; }
+    .drop-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #loaderBanner h2 { font-size: 1.1rem; color: var(--text); }
+    #loaderBanner p { color: var(--muted); max-width: 420px; font-size: 0.88rem; }
+    .loader-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Toast сповіщення (замість alert) */
+    #toastBox {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: none;
+      max-width: 380px;
+      border-left: 4px solid var(--primary);
+    }
+    #toastBox.show { display: block; }
+    #toastBox.error { border-left-color: var(--danger); }
 
     /* KPI Grid */
     .kpi-grid {
@@ -413,6 +572,10 @@
       font-size: 0.86rem;
     }
 
+    @media (max-width: 960px) {
+      .welcome-panel { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 700px) {
       .charts-grid { grid-template-columns: 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
@@ -432,10 +595,11 @@
         print-color-adjust: exact;
       }
       header,
-      #loaderBanner,
+      #welcomePanel,
       .tabs,
       .filters-card,
       .pagination,
+      #toastBox,
       .no-print {
         display: none !important;
       }
@@ -532,11 +696,13 @@
     <div class="header-inner">
       <div class="brand">
         <h1>🌿 Реєстр пестицидів та агрохімікатів — Аналітична система</h1>
-        <p id="datasetInfo">Очікування завантаження даних...</p>
+        <p id="datasetInfo">Очікування завантаження файлу реєстру (.xlsx)...</p>
       </div>
       <div class="header-actions">
-        <label class="btn btn-outline" for="fileInput">📂 Завантажити .xlsx</label>
+        <a class="btn btn-outline" href="https://data.gov.ua/dataset/389ddb5a-ac73-44bb-9252-f899e4a97588" target="_blank" rel="noopener noreferrer" title="Завантажити найактуальніший файл реєстру (.xlsx) з Порталу відкритих даних">🌐 Скачати реєстр</a>
+        <label class="btn btn-outline" for="fileInput">📂 Підвантажити .xlsx</label>
         <input type="file" id="fileInput" accept=".xlsx,.xls" hidden />
+        <button class="btn btn-outline" id="btnShowGuide" style="display:none;" title="Показати інструкцію та посилання на реєстр">ℹ️ Інструкція</button>
         <button class="btn btn-outline" id="btnPrint" disabled>🖨 Друк</button>
         <button class="btn btn-outline" id="btnExportXlsx" disabled>⬇ Excel (.xlsx)</button>
         <button class="btn btn-outline" id="btnExportCsv" disabled>⬇ CSV</button>
@@ -550,11 +716,67 @@
       <div class="print-meta" id="printMeta"></div>
     </div>
 
-    <div id="loaderBanner">
-      <h2 id="loaderTitle">Завантаження бази даних реєстру (`file.xlsx`)...</h2>
-      <p id="loaderDesc">Якщо ви відкрили файл локально без веб-сервера, перетягніть <strong>file.xlsx</strong> сюди або натисніть кнопку нижче.</p>
-      <label class="btn btn-primary" for="fileInput">Вибрати файл file.xlsx</label>
-    </div>
+    <!-- ПОЧАТКОВА СТОРІНКА: ІНСТРУКЦІЯ, ОФІЦІЙНІ ПОСИЛАННЯ ТА ЗАВАНТАЖЕННЯ ФАЙЛУ -->
+    <section id="welcomePanel" class="welcome-panel">
+      <!-- Ліва картка: Інструкція та офіційні джерела -->
+      <div class="guide-card">
+        <div>
+          <div class="guide-header">
+            <span class="guide-badge">Інструкція користувача</span>
+          </div>
+          <h2>Як розпочати роботу з аналітичною системою</h2>
+          <p class="guide-lead">
+            Для коректного аналізу актуальних препаратів спочатку завантажте офіційний файл Державного реєстру пестицидів і агрохімікатів у форматі <strong>.xlsx</strong>, а потім підвантажте його у цю систему.
+          </p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong>Скачайте найактуальніший реєстр (.xlsx)</strong>
+              <p>Перейдіть на офіційний ресурс нижче та завантажте останню версію файлу <em>«Державний реєстр пестицидів і агрохімікатів, дозволених до використання в Україні»</em> у форматі Excel (.xlsx).</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong>Підвантажте файл у систему</strong>
+              <p>Перетягніть завантажений файл <strong>.xlsx</strong> у поле праворуч або натисніть кнопку <em>«Вибрати файл реєстру (.xlsx)»</em>.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong>Проводьте пошук, фільтрацію та аналітику</strong>
+              <p>Після підвантаження відкриються таблиця реєстру, інтерактивні графіки, аналіз діючих речовин, агрономічний підбір за культурами, експорт у Excel/CSV та друк.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="official-links">
+          <a class="btn btn-info" href="https://data.gov.ua/dataset/389ddb5a-ac73-44bb-9252-f899e4a97588" target="_blank" rel="noopener noreferrer">
+            📥 Портал відкритих даних (data.gov.ua — .xlsx) ↗
+          </a>
+          <a class="btn btn-light" href="https://www.me.gov.ua/Documents/Detail/b5dbde8a-92ea-4b0e-8710-4cf6634b19e0?lang=uk-UA&title=DerzhavniiRestrPestitsidivIAgrokhimikativ-DozvolenikhDoVikoristanniaVUkraini" target="_blank" rel="noopener noreferrer">
+            🏛 Офіційна сторінка реєстру (me.gov.ua) ↗
+          </a>
+        </div>
+
+        <div class="privacy-note">
+          🔒 <strong>Локальна обробка:</strong> файл реєстру обробляється безпосередньо у вашому браузері та не передається на сторонні сервери.
+        </div>
+      </div>
+
+      <!-- Права картка: Зона підвантаження файлу -->
+      <div id="loaderBanner">
+        <div class="drop-icon">📊</div>
+        <h2 id="loaderTitle">Підвантажте файл реєстру (.xlsx)</h2>
+        <p id="loaderDesc">Перетягніть скачаний файл <strong>Державного реєстру (.xlsx / .xls)</strong> у цю область або оберіть його з вашого пристрою.</p>
+        <label class="btn btn-primary" for="fileInput" style="padding: 11px 22px; font-size: 0.92rem;">📂 Вибрати файл реєстру (.xlsx)</label>
+        <div class="loader-status" id="loaderStatus">Підтримуються офіційні файли реєстру з аркушами 2008–2019 та 2020–2024+</div>
+      </div>
+    </section>
 
     <div id="appContent" style="display:none;">
       <!-- KPIs -->
@@ -618,8 +840,8 @@
           <div class="filter-group">
             <label for="fPeriod">Період (аркуш)</label>
             <select id="fPeriod">
-              <option value="all">Усі періоди (2008–2024)</option>
-              <option value="2020-2024">2020–2024</option>
+              <option value="all">Усі періоди</option>
+              <option value="2020-2024">2020–2024+</option>
               <option value="2008-2019">2008–2019</option>
             </select>
           </div>
@@ -666,7 +888,7 @@
           </div>
           <div class="filter-group">
             <label for="fYearTo">Рік реєстрації (до)</label>
-            <input type="number" id="fYearTo" placeholder="2024" min="1995" max="2035" />
+            <input type="number" id="fYearTo" placeholder="2026" min="1995" max="2035" />
           </div>
         </div>
         <div class="filter-footer">
@@ -791,6 +1013,9 @@
     <strong>Розробник Анатолій Юрченко</strong>
   </footer>
 
+  <!-- Toast сповіщення -->
+  <div id="toastBox" role="status" aria-live="polite"></div>
+
   <!-- Detail Modal -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
@@ -819,13 +1044,34 @@
       sortKey: 'regDate',
       sortDir: 'desc',
       charts: {},
-      activeTab: 'registry'
+      activeTab: 'registry',
+      fileName: ''
     };
 
     const TODAY_ISO = new Date().toISOString().slice(0, 10);
     const MAX_PRINT_ROWS = 1000;
 
-    // --- Parsing & Normalization Utilities ---
+    // --- Сповіщення (Toast) ---
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = isError ? 'show error' : 'show';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.className = '';
+      }, 3600);
+    }
+
+    // --- Утиліти парсингу та нормалізації ---
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function excelDateToISO(val) {
       if (val === null || val === undefined || val === '') return '';
       if (val instanceof Date && !isNaN(val)) {
@@ -848,6 +1094,20 @@
     function cleanStr(v) {
       if (v === null || v === undefined) return '';
       return String(v).replace(/\s+/g, ' ').trim();
+    }
+
+    // Гнучкий пошук значення колонки незалежно від регістру та зайвих пробілів
+    function pickField(row, candidates) {
+      for (const c of candidates) {
+        if (row[c] !== undefined && row[c] !== '') return row[c];
+      }
+      const keys = Object.keys(row);
+      for (const c of candidates) {
+        const needle = c.toLowerCase();
+        const found = keys.find(k => k.toLowerCase().replace(/\s+/g, ' ').trim().includes(needle));
+        if (found && row[found] !== undefined && row[found] !== '') return row[found];
+      }
+      return '';
     }
 
     function detectType(name, scope) {
@@ -881,16 +1141,18 @@
         .filter(Boolean);
     }
 
+    // --- Парсинг Excel-книги реєстру ---
     function parseWorkbook(wb) {
       const records = [];
 
-      // Sheet 1: 2008-2019
-      const s1Name = wb.SheetNames.find(n => n.includes('2008')) || wb.SheetNames[0];
+      // Аркуш 1: 2008-2019 (якщо є)
+      const s1Name = wb.SheetNames.find(n => n.includes('2008'));
       if (s1Name && wb.Sheets[s1Name]) {
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[s1Name], { defval: '' });
         for (const r of rows) {
-          const fullName = cleanStr(r['name']);
-          if (!fullName && !r['registration_number']) continue;
+          const fullName = cleanStr(pickField(r, ['name', 'назва']));
+          const regNum = cleanStr(pickField(r, ['registration_number', 'реєстраційний номер']));
+          if (!fullName && !regNum) continue;
 
           let tradeName = fullName;
           let activeIngredient = '';
@@ -907,19 +1169,19 @@
           ].filter(Boolean);
           const notes = notesParts.join(' | ');
 
-          const regDate = excelDateToISO(r['registration_date']);
-          const expDate = excelDateToISO(r['expiration_date']);
+          const regDate = excelDateToISO(pickField(r, ['registration_date', 'дата видачі']));
+          const expDate = excelDateToISO(pickField(r, ['expiration_date', 'строк реєстрації']));
           const isRevoked = /ануль|аунуль|скасован/i.test(notes);
           const status = isRevoked ? 'revoked' : (expDate && expDate >= TODAY_ISO ? 'active' : 'expired');
 
-          const clsRaw = cleanStr(r['class']).replace(/\.0$/, '');
-          const hazardClass = ['1','2','3','4'].includes(clsRaw) ? clsRaw : '';
-          const scope = cleanStr(r['scope']);
+          const clsRaw = cleanStr(pickField(r, ['class', 'клас'])).replace(/\.0$/, '');
+          const hazardClass = ['1', '2', '3', '4'].includes(clsRaw) ? clsRaw : '';
+          const scope = cleanStr(pickField(r, ['scope', 'сфера застосування']));
 
           records.push({
             period: '2008-2019',
-            regNumber: cleanStr(r['registration_number']),
-            series: cleanStr(r['registration_certificate']),
+            regNumber: regNum,
+            series: cleanStr(pickField(r, ['registration_certificate', 'серія'])),
             regDate,
             regYear: regDate ? Number(regDate.slice(0, 4)) : null,
             expDate,
@@ -929,8 +1191,8 @@
             substances: extractBaseSubstances(activeIngredient),
             type: detectType(fullName, scope),
             hazardClass,
-            applicant: cleanStr(r['applicant']),
-            producer: cleanStr(r['producer']),
+            applicant: cleanStr(pickField(r, ['applicant', 'заявник'])),
+            producer: cleanStr(pickField(r, ['producer', 'виробник'])),
             aiProducer: '',
             scope,
             notes,
@@ -939,38 +1201,60 @@
         }
       }
 
-      // Sheet 2: 2020-2024
-      const s2Name = wb.SheetNames.find(n => n.includes('2020')) || wb.SheetNames[1];
-      if (s2Name && wb.Sheets[s2Name]) {
+      // Аркуш 2 (або основний єдиний аркуш): 2020-2024+
+      const s2Name = wb.SheetNames.find(n => n.includes('2020') || n.includes('2024') || n.includes('2025') || n.includes('2026'))
+        || (wb.SheetNames.length > 1 ? wb.SheetNames[1] : (!s1Name ? wb.SheetNames[0] : null));
+
+      if (s2Name && s2Name !== s1Name && wb.Sheets[s2Name]) {
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[s2Name], { defval: '' });
         for (const r of rows) {
-          const tradeName = cleanStr(r['торгова назва препарату та позначення його препаративної форми']);
-          if (!tradeName && !r['реєстраційний номер препарату']) continue;
+          const tradeName = cleanStr(pickField(r, [
+            'торгова назва препарату та позначення його препаративної форми',
+            'торгова назва препарату',
+            'торгова назва'
+          ]));
+          const regNumber = cleanStr(pickField(r, [
+            'реєстраційний номер препарату',
+            'реєстраційний номер'
+          ]));
+          if (!tradeName && !regNumber) continue;
 
-          const activeIngredient = cleanStr(r['найменування та вміст діючої речовини']);
-          const cancelField = cleanStr(r['дата скасування (призупинення) державної реєстрації препарату']);
+          const activeIngredient = cleanStr(pickField(r, [
+            'найменування та вміст діючої речовини',
+            'діюча речовина'
+          ]));
+          const cancelField = cleanStr(pickField(r, [
+            'дата скасування (призупинення) державної реєстрації препарату',
+            'дата скасування'
+          ]));
+          const remarkField = cleanStr(pickField(r, ['примітки']));
           const notesParts = [
             cancelField,
-            cleanStr(r['примітки']),
+            remarkField,
             cleanStr(r['Unnamed: 13']),
             cleanStr(r['Unnamed: 16'])
           ].filter(Boolean);
           const notes = notesParts.join('\n');
 
-          const regDate = excelDateToISO(r['дата видачі']);
-          const expDate = excelDateToISO(r['строк реєстрації препарату']);
-          const isRevoked = /ануль|аунуль|скасован/i.test(cancelField) || /^анульовано$/i.test(cleanStr(r['примітки']));
+          const regDate = excelDateToISO(pickField(r, ['дата видачі', 'дата реєстрації']));
+          const expDate = excelDateToISO(pickField(r, ['строк реєстрації препарату', 'строк дії', 'діє до']));
+          const isRevoked = /ануль|аунуль|скасован|призупин/i.test(cancelField) || /^анульовано$/i.test(remarkField);
           const status = isRevoked ? 'revoked' : (expDate && expDate >= TODAY_ISO ? 'active' : 'expired');
 
-          const clsRaw = cleanStr(r['класифікація препарату']).replace(/\.0$/, '');
-          const hazardClass = ['1','2','3','4'].includes(clsRaw) ? clsRaw : '';
-          const scopeKey = Object.keys(r).find(k => k.toLowerCase().startsWith('сфера застосування')) || '';
-          const scope = cleanStr(r[scopeKey]);
+          const clsRaw = cleanStr(pickField(r, ['клас небезпечності', 'клас'])).replace(/\.0$/, '');
+          const clsMatch = clsRaw.match(/[1-4]/);
+          const hazardClass = clsMatch ? clsMatch[0] : '';
+
+          const scope = cleanStr(pickField(r, [
+            'сфера застосування',
+            'культури',
+            'регламент застосування'
+          ]));
 
           records.push({
             period: '2020-2024',
-            regNumber: cleanStr(r['реєстраційний номер препарату']),
-            series: cleanStr(r['серія']),
+            regNumber,
+            series: cleanStr(pickField(r, ['серія та номер посвідчення', 'серія'])),
             regDate,
             regYear: regDate ? Number(regDate.slice(0, 4)) : null,
             expDate,
@@ -980,9 +1264,9 @@
             substances: extractBaseSubstances(activeIngredient),
             type: detectType(tradeName, scope),
             hazardClass,
-            applicant: cleanStr(r['найменування заявника та його адреса']),
-            producer: cleanStr(r['найменування виробника препарату']),
-            aiProducer: cleanStr(r['виробник діючої речовини препарату']),
+            applicant: cleanStr(pickField(r, ['заявник', 'назва заявника'])),
+            producer: cleanStr(pickField(r, ['виробник препарату', 'виробник'])),
+            aiProducer: cleanStr(pickField(r, ['виробник діючої речовини'])),
             scope,
             notes,
             status
@@ -990,35 +1274,53 @@
         }
       }
 
-      for (const rec of records) {
-        rec._search = [
-          rec.regNumber, rec.series, rec.tradeName, rec.activeIngredient,
-          rec.applicant, rec.producer, rec.aiProducer, rec.scope, rec.notes
-        ].join(' ').toLowerCase();
-      }
-
       return records;
     }
 
-    function initApp(records, sourceLabel) {
+    // --- Ініціалізація після завантаження файлу ---
+    function loadRecords(records, sourceName) {
+      if (!records || !records.length) {
+        showToast('Не вдалося розпізнати записи у файлі. Перевірте, що це офіційний .xlsx файл реєстру.', true);
+        return;
+      }
+
       STATE.raw = records;
-      document.getElementById('loaderBanner').style.display = 'none';
+      STATE.fileName = sourceName;
+      STATE.page = 1;
+
+      // Заповнення списку типів препаратів
+      const types = [...new Set(records.map(r => r.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'uk'));
+      const fType = document.getElementById('fType');
+      fType.innerHTML = '<option value="all">Усі типи</option>' +
+        types.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+
+      document.getElementById('datasetInfo').textContent =
+        `Файл: ${sourceName} • Завантажено ${records.length.toLocaleString('uk-UA')} записів (станом на ${TODAY_ISO})`;
+
+      // Ховаємо початкову панель, показуємо аналітику та кнопку «Інструкція»
+      document.getElementById('welcomePanel').style.display = 'none';
       document.getElementById('appContent').style.display = 'block';
+      document.getElementById('btnShowGuide').style.display = 'inline-flex';
       document.getElementById('btnPrint').disabled = false;
       document.getElementById('btnExportXlsx').disabled = false;
       document.getElementById('btnExportCsv').disabled = false;
-      document.getElementById('datasetInfo').textContent =
-        `Джерело: ${sourceLabel} • Завантажено ${records.length.toLocaleString('uk-UA')} записів • Актуальність статусів на ${TODAY_ISO}`;
-
-      const types = [...new Set(records.map(r => r.type))].sort();
-      const fType = document.getElementById('fType');
-      fType.innerHTML = '<option value="all">Усі типи</option>' +
-        types.map(t => `<option value="${t}">${t}</option>`).join('');
 
       applyFilters();
+      showToast(`Успішно завантажено ${records.length.toLocaleString('uk-UA')} записів із файлу «${sourceName}»`);
     }
 
-    // --- Filtering & Sorting ---
+    function handleArrayBuffer(buf, fileName) {
+      try {
+        const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+        const records = parseWorkbook(wb);
+        loadRecords(records, fileName);
+      } catch (err) {
+        console.error(err);
+        showToast('Помилка читання Excel-файлу. Переконайтеся, що файл не пошкоджений.', true);
+      }
+    }
+
+    // --- Фільтрація та сортування ---
     function applyFilters() {
       const q = document.getElementById('fSearch').value.trim().toLowerCase();
       const status = document.getElementById('fStatus').value;
@@ -1026,10 +1328,8 @@
       const type = document.getElementById('fType').value;
       const cls = document.getElementById('fClass').value;
       const crop = document.getElementById('fCrop').value;
-      const yFrom = Number(document.getElementById('fYearFrom').value) || null;
-      const yTo = Number(document.getElementById('fYearTo').value) || null;
-
-      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      const yFrom = parseInt(document.getElementById('fYearFrom').value, 10);
+      const yTo = parseInt(document.getElementById('fYearTo').value, 10);
 
       STATE.filtered = STATE.raw.filter(r => {
         if (status !== 'all' && r.status !== status) return false;
@@ -1037,48 +1337,45 @@
         if (type !== 'all' && r.type !== type) return false;
         if (cls !== 'all' && r.hazardClass !== cls) return false;
         if (crop !== 'all' && !r.scope.toLowerCase().includes(crop)) return false;
-        if (yFrom && (!r.regYear || r.regYear < yFrom)) return false;
-        if (yTo && (!r.regYear || r.regYear > yTo)) return false;
-        if (tokens.length && !tokens.every(t => r._search.includes(t))) return false;
+        if (!isNaN(yFrom) && (!r.regYear || r.regYear < yFrom)) return false;
+        if (!isNaN(yTo) && (!r.regYear || r.regYear > yTo)) return false;
+        if (q) {
+          const hay = `${r.regNumber} ${r.tradeName} ${r.activeIngredient} ${r.applicant} ${r.producer} ${r.scope}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
 
       sortFiltered();
       STATE.page = 1;
       updateKPIs();
-      renderTable();
-      renderSubstances();
-      renderCrops();
-      if (STATE.activeTab === 'analytics') {
-        renderCharts();
-      }
+      renderActiveTab();
     }
 
     function sortFiltered() {
-      const { sortKey, sortDir } = STATE;
-      const mult = sortDir === 'asc' ? 1 : -1;
+      const key = STATE.sortKey;
+      const dir = STATE.sortDir === 'asc' ? 1 : -1;
       STATE.filtered.sort((a, b) => {
-        let va = a[sortKey] ?? '';
-        let vb = b[sortKey] ?? '';
-        if (sortKey === 'regNumber') {
-          return (Number(va) - Number(vb)) * mult;
-        }
-        return String(va).localeCompare(String(vb), 'uk') * mult;
+        const va = String(a[key] ?? '');
+        const vb = String(b[key] ?? '');
+        return va.localeCompare(vb, 'uk', { numeric: true }) * dir;
       });
     }
 
-    // --- Rendering ---
+    // --- KPI ---
     function updateKPIs() {
-      const data = STATE.filtered;
-      const total = data.length;
-      const active = data.filter(r => r.status === 'active').length;
-      const expired = data.filter(r => r.status === 'expired').length;
-      const revoked = data.filter(r => r.status === 'revoked').length;
-      const applicants = new Set(data.map(r => r.applicant.split(',')[0].trim()).filter(Boolean)).size;
-      const substances = new Set();
-      data.forEach(r => r.substances.forEach(s => substances.add(s)));
+      const list = STATE.filtered;
+      const total = list.length;
+      const active = list.filter(r => r.status === 'active').length;
+      const expired = list.filter(r => r.status === 'expired').length;
+      const revoked = list.filter(r => r.status === 'revoked').length;
 
-      const pct = n => total ? ((n / total) * 100).toFixed(1) + '%' : '0%';
+      const applicants = new Set(list.map(r => r.applicant).filter(Boolean)).size;
+      const substancesSet = new Set();
+      list.forEach(r => r.substances.forEach(s => substancesSet.add(s)));
+
+      const pct = n => total > 0 ? ((n / total) * 100).toFixed(1) + '%' : '0%';
+
       document.getElementById('kpiTotal').textContent = total.toLocaleString('uk-UA');
       document.getElementById('kpiTotalAll').textContent = `із ${STATE.raw.length.toLocaleString('uk-UA')} у реєстрі`;
       document.getElementById('kpiActive').textContent = active.toLocaleString('uk-UA');
@@ -1088,43 +1385,60 @@
       document.getElementById('kpiRevoked').textContent = revoked.toLocaleString('uk-UA');
       document.getElementById('kpiRevokedPct').textContent = pct(revoked);
       document.getElementById('kpiApplicants').textContent = applicants.toLocaleString('uk-UA');
-      document.getElementById('kpiSubstances').textContent = substances.size.toLocaleString('uk-UA');
+      document.getElementById('kpiSubstances').textContent = substancesSet.size.toLocaleString('uk-UA');
       document.getElementById('filterSummary').textContent = `Знайдено записів: ${total.toLocaleString('uk-UA')}`;
     }
 
-    function statusBadge(st) {
-      if (st === 'active') return '<span class="badge badge-active">Дійсний</span>';
-      if (st === 'revoked') return '<span class="badge badge-revoked">Анульований</span>';
+    function statusBadge(status) {
+      if (status === 'active') return '<span class="badge badge-active">Дійсний</span>';
+      if (status === 'revoked') return '<span class="badge badge-revoked">Анульований</span>';
       return '<span class="badge badge-expired">Прострочений</span>';
     }
 
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    function classBadge(cls) {
+      if (!cls) return '<span class="badge badge-class">—</span>';
+      return `<span class="badge badge-class-${cls}">${cls} кл.</span>`;
     }
 
-    function renderTable(printAll = false) {
+    // --- Рендер активної вкладки ---
+    function renderActiveTab() {
+      if (STATE.activeTab === 'registry') renderRegistryTable();
+      else if (STATE.activeTab === 'analytics') renderCharts();
+      else if (STATE.activeTab === 'substances') renderSubstancesTable();
+      else if (STATE.activeTab === 'crops') renderCropsTable();
+    }
+
+    // --- Вкладка 1: Таблиця реєстру ---
+    function renderRegistryTable(forPrint = false) {
       const tbody = document.getElementById('tableBody');
       const total = STATE.filtered.length;
       const totalPages = Math.max(1, Math.ceil(total / STATE.pageSize));
       if (STATE.page > totalPages) STATE.page = totalPages;
 
-      const start = printAll ? 0 : (STATE.page - 1) * STATE.pageSize;
-      const end = printAll ? Math.min(total, MAX_PRINT_ROWS) : start + STATE.pageSize;
-      const slice = STATE.filtered.slice(start, end);
+      const slice = forPrint
+        ? STATE.filtered.slice(0, MAX_PRINT_ROWS)
+        : STATE.filtered.slice((STATE.page - 1) * STATE.pageSize, STATE.page * STATE.pageSize);
 
-      tbody.innerHTML = slice.map((r, idx) => `
-        <tr data-idx="${start + idx}">
-          <td><strong>${esc(r.regNumber)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(r.series)}</div></td>
-          <td><div class="truncate"><strong>${esc(r.tradeName)}</strong></div></td>
-          <td><div class="truncate">${esc(r.activeIngredient || '—')}</div></td>
-          <td><span class="badge badge-type">${esc(r.type)}</span></td>
-          <td>${r.hazardClass ? `<span class="badge badge-class-${r.hazardClass}">${r.hazardClass}</span>` : '—'}</td>
-          <td><div class="truncate">${esc(r.applicant)}</div></td>
-          <td style="white-space:nowrap;">${esc(r.regDate || '—')}</td>
-          <td style="white-space:nowrap;">${esc(r.expDate || '—')}</td>
-          <td>${statusBadge(r.status)}</td>
-        </tr>
-      `).join('') || '<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--muted);">Записів за заданими фільтрами не знайдено.</td></tr>';
+      if (!slice.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--muted);">За заданими фільтрами препаратів не знайдено.</td></tr>';
+      } else {
+        tbody.innerHTML = slice.map((r, idx) => {
+          const globalIdx = forPrint ? idx : (STATE.page - 1) * STATE.pageSize + idx;
+          return `
+            <tr data-idx="${globalIdx}">
+              <td><strong>${escapeHtml(r.regNumber || '—')}</strong></td>
+              <td><strong>${escapeHtml(r.tradeName)}</strong></td>
+              <td><div class="truncate">${escapeHtml(r.activeIngredient || '—')}</div></td>
+              <td><span class="badge badge-type">${escapeHtml(r.type)}</span></td>
+              <td>${classBadge(r.hazardClass)}</td>
+              <td><div class="truncate">${escapeHtml(r.applicant || '—')}</div></td>
+              <td style="white-space:nowrap;">${escapeHtml(r.regDate || '—')}</td>
+              <td style="white-space:nowrap;">${escapeHtml(r.expDate || '—')}</td>
+              <td>${statusBadge(r.status)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
 
       document.getElementById('pageInfo').textContent =
         `Сторінка ${STATE.page} з ${totalPages} (показано ${slice.length} із ${total.toLocaleString('uk-UA')})`;
@@ -1134,140 +1448,111 @@
       document.getElementById('btnLast').disabled = STATE.page >= totalPages;
     }
 
-    function renderSubstances() {
-      const map = new Map();
-      for (const r of STATE.filtered) {
-        for (const s of r.substances) {
-          if (!map.has(s)) map.set(s, { total: 0, active: 0 });
-          const obj = map.get(s);
-          obj.total++;
-          if (r.status === 'active') obj.active++;
-        }
+    // --- Вкладка 2: Аналітика (6 графіків Chart.js) ---
+    function destroyChart(key) {
+      if (STATE.charts[key]) {
+        STATE.charts[key].destroy();
+        delete STATE.charts[key];
       }
-      const list = [...map.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 150);
-      document.getElementById('substancesBody').innerHTML = list.map(([name, st], i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${esc(name)}</strong></td>
-          <td>${st.total}</td>
-          <td><span class="badge badge-active">${st.active}</span></td>
-          <td>${st.total - st.active}</td>
-          <td class="no-print"><button class="btn btn-light" onclick="filterBySubstance('${esc(name).replace(/'/g, "\\'")}')">Показати препарати →</button></td>
-        </tr>
-      `).join('');
     }
 
-    window.filterBySubstance = function(name) {
-      document.getElementById('fSearch').value = name;
-      switchTab('registry');
-      applyFilters();
-    };
-
-    function renderCrops(limit = 120) {
-      const slice = STATE.filtered.slice(0, limit);
-      document.getElementById('cropsBody').innerHTML = slice.map((r, idx) => `
-        <tr onclick="openModal(${idx})">
-          <td><strong>${esc(r.tradeName)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(r.applicant.split(',')[0])}</div></td>
-          <td>${esc(r.activeIngredient || '—')}</td>
-          <td><span class="badge badge-type">${esc(r.type)}</span> ${r.hazardClass ? `<span class="badge badge-class-${r.hazardClass}">${r.hazardClass} кл.</span>` : ''}</td>
-          <td>${esc(r.scope || '—')}</td>
-          <td style="white-space:nowrap;">${esc(r.expDate || '—')}<div style="margin-top:4px;">${statusBadge(r.status)}</div></td>
-        </tr>
-      `).join('');
-    }
-
-    // --- Charts ---
-    function destroyChart(id) {
-      if (STATE.charts[id]) {
-        STATE.charts[id].destroy();
-        delete STATE.charts[id];
-      }
+    function topCounts(mapObj, limit = 12) {
+      return Object.entries(mapObj)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit);
     }
 
     function renderCharts() {
-      const data = STATE.filtered;
+      const list = STATE.filtered;
 
-      const yearMap = {};
-      data.forEach(r => { if (r.regYear) yearMap[r.regYear] = (yearMap[r.regYear] || 0) + 1; });
-      const years = Object.keys(yearMap).sort();
-      destroyChart('chartYears');
-      STATE.charts.chartYears = new Chart(document.getElementById('chartYears'), {
+      // 1. Роки реєстрації
+      const yearsMap = {};
+      list.forEach(r => { if (r.regYear) yearsMap[r.regYear] = (yearsMap[r.regYear] || 0) + 1; });
+      const yearsSorted = Object.keys(yearsMap).sort();
+      destroyChart('years');
+      STATE.charts.years = new Chart(document.getElementById('chartYears'), {
         type: 'bar',
         data: {
-          labels: years,
-          datasets: [{ label: 'Кількість реєстрацій', data: years.map(y => yearMap[y]), backgroundColor: '#15803d', borderRadius: 4 }]
+          labels: yearsSorted,
+          datasets: [{ label: 'Кількість реєстрацій', data: yearsSorted.map(y => yearsMap[y]), backgroundColor: '#15803d', borderRadius: 4 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      const typeMap = {};
-      data.forEach(r => { typeMap[r.type] = (typeMap[r.type] || 0) + 1; });
-      const typeEntries = Object.entries(typeMap).sort((a, b) => b[1] - a[1]);
-      destroyChart('chartTypes');
-      STATE.charts.chartTypes = new Chart(document.getElementById('chartTypes'), {
+      // 2. Типи препаратів
+      const typesMap = {};
+      list.forEach(r => { typesMap[r.type] = (typesMap[r.type] || 0) + 1; });
+      const typesTop = topCounts(typesMap, 10);
+      destroyChart('types');
+      STATE.charts.types = new Chart(document.getElementById('chartTypes'), {
         type: 'doughnut',
         data: {
-          labels: typeEntries.map(e => e[0]),
+          labels: typesTop.map(x => x[0]),
           datasets: [{
-            data: typeEntries.map(e => e[1]),
-            backgroundColor: ['#15803d','#2563eb','#d97706','#dc2626','#7c3aed','#0891b2','#db2777','#65a30d','#475569','#94a3b8']
+            data: typesTop.map(x => x[1]),
+            backgroundColor: ['#15803d', '#2563eb', '#d97706', '#dc2626', '#7c3aed', '#0891b2', '#db2777', '#65a30d', '#ea580c', '#64748b']
           }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
       });
 
+      // 3. ТОП-12 заявників
       const appMap = {};
-      data.forEach(r => {
-        const short = r.applicant.split(',')[0].trim();
-        if (short) appMap[short] = (appMap[short] || 0) + 1;
-      });
-      const topApps = Object.entries(appMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
-      destroyChart('chartApplicants');
-      STATE.charts.chartApplicants = new Chart(document.getElementById('chartApplicants'), {
+      list.forEach(r => { if (r.applicant) appMap[r.applicant] = (appMap[r.applicant] || 0) + 1; });
+      const appTop = topCounts(appMap, 12);
+      destroyChart('applicants');
+      STATE.charts.applicants = new Chart(document.getElementById('chartApplicants'), {
         type: 'bar',
         data: {
-          labels: topApps.map(e => e[0].length > 34 ? e[0].slice(0, 34) + '…' : e[0]),
-          datasets: [{ label: 'Препаратів', data: topApps.map(e => e[1]), backgroundColor: '#2563eb', borderRadius: 4 }]
+          labels: appTop.map(x => x[0].length > 34 ? x[0].slice(0, 34) + '…' : x[0]),
+          datasets: [{ label: 'Препаратів', data: appTop.map(x => x[1]), backgroundColor: '#2563eb', borderRadius: 4 }]
         },
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
+      // 4. ТОП-12 діючих речовин
       const subMap = {};
-      data.forEach(r => r.substances.forEach(s => { subMap[s] = (subMap[s] || 0) + 1; }));
-      const topSubs = Object.entries(subMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
-      destroyChart('chartSubstances');
-      STATE.charts.chartSubstances = new Chart(document.getElementById('chartSubstances'), {
+      list.forEach(r => r.substances.forEach(s => { subMap[s] = (subMap[s] || 0) + 1; }));
+      const subTop = topCounts(subMap, 12);
+      destroyChart('substances');
+      STATE.charts.substances = new Chart(document.getElementById('chartSubstances'), {
         type: 'bar',
         data: {
-          labels: topSubs.map(e => e[0]),
-          datasets: [{ label: 'Препаратів', data: topSubs.map(e => e[1]), backgroundColor: '#7c3aed', borderRadius: 4 }]
+          labels: subTop.map(x => x[0]),
+          datasets: [{ label: 'Препаратів', data: subTop.map(x => x[1]), backgroundColor: '#7c3aed', borderRadius: 4 }]
         },
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      const clsCounts = ['1','2','3','4'].map(c => data.filter(r => r.hazardClass === c).length);
-      destroyChart('chartClasses');
-      STATE.charts.chartClasses = new Chart(document.getElementById('chartClasses'), {
-        type: 'bar',
+      // 5. Класи небезпечності
+      const clsCounts = { '1 клас': 0, '2 клас': 0, '3 клас': 0, '4 клас': 0, 'Не вказано': 0 };
+      list.forEach(r => {
+        if (['1', '2', '3', '4'].includes(r.hazardClass)) clsCounts[`${r.hazardClass} клас`]++;
+        else clsCounts['Не вказано']++;
+      });
+      destroyChart('classes');
+      STATE.charts.classes = new Chart(document.getElementById('chartClasses'), {
+        type: 'pie',
         data: {
-          labels: ['1 клас (надзв. небезп.)', '2 клас (небезпечні)', '3 клас (помірно небезп.)', '4 клас (малонебезпечні)'],
-          datasets: [{ data: clsCounts, backgroundColor: ['#dc2626','#ea580c','#ca8a04','#16a34a'], borderRadius: 6 }]
+          labels: Object.keys(clsCounts),
+          datasets: [{ data: Object.values(clsCounts), backgroundColor: ['#dc2626', '#f97316', '#eab308', '#16a34a', '#94a3b8'] }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
       });
 
+      // 6. Прогноз завершення терміну дії (тільки дійсні)
       const expMap = {};
-      data.filter(r => r.status === 'active' && r.expYear).forEach(r => {
+      list.filter(r => r.status === 'active' && r.expYear).forEach(r => {
         expMap[r.expYear] = (expMap[r.expYear] || 0) + 1;
       });
       const expYears = Object.keys(expMap).sort();
-      destroyChart('chartExpirations');
-      STATE.charts.chartExpirations = new Chart(document.getElementById('chartExpirations'), {
+      destroyChart('expirations');
+      STATE.charts.expirations = new Chart(document.getElementById('chartExpirations'), {
         type: 'line',
         data: {
           labels: expYears,
           datasets: [{
-            label: 'Завершення реєстрацій',
+            label: 'Завершується термін дії',
             data: expYears.map(y => expMap[y]),
             borderColor: '#d97706',
             backgroundColor: 'rgba(217, 119, 6, 0.15)',
@@ -1275,238 +1560,311 @@
             tension: 0.25
           }]
         },
-        options: { responsive: true, maintainAspectRatio: false }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
     }
 
-    // --- Printing ---
-    function getActiveFiltersDescription() {
-      const parts = [];
-      const q = document.getElementById('fSearch').value.trim();
-      if (q) parts.push(`Пошук: «${q}»`);
+    // --- Вкладка 3: Діючі речовини ---
+    function renderSubstancesTable() {
+      const map = {};
+      STATE.filtered.forEach(r => {
+        r.substances.forEach(s => {
+          if (!map[s]) map[s] = { total: 0, active: 0, inactive: 0 };
+          map[s].total++;
+          if (r.status === 'active') map[s].active++;
+          else map[s].inactive++;
+        });
+      });
 
-      const getSelText = id => {
-        const el = document.getElementById(id);
-        return el.value !== 'all' ? el.options[el.selectedIndex].text : '';
-      };
-
-      const st = getSelText('fStatus'); if (st) parts.push(`Статус: ${st}`);
-      const per = getSelText('fPeriod'); if (per) parts.push(`Період: ${per}`);
-      const tp = getSelText('fType'); if (tp) parts.push(`Тип: ${tp}`);
-      const cl = getSelText('fClass'); if (cl) parts.push(`Клас: ${cl}`);
-      const cr = getSelText('fCrop'); if (cr) parts.push(`Культура: ${cr}`);
-
-      const yFrom = document.getElementById('fYearFrom').value;
-      const yTo = document.getElementById('fYearTo').value;
-      if (yFrom || yTo) parts.push(`Роки: ${yFrom || '…'}–${yTo || '…'}`);
-
-      return parts.length ? parts.join(' | ') : 'Усі записи (без обмежень)';
-    }
-
-    function printCurrentView() {
-      const tabNames = {
-        registry: 'Реєстр препаратів',
-        analytics: 'Аналітика та графіки',
-        substances: 'Діючі речовини',
-        crops: 'Агрономічний підбір за культурою'
-      };
-      const nowStr = new Date().toLocaleString('uk-UA');
-      const total = STATE.filtered.length;
-      const limitNote = (STATE.activeTab === 'registry' && total > MAX_PRINT_ROWS)
-        ? ` (надруковано перші ${MAX_PRINT_ROWS.toLocaleString('uk-UA')} записів)`
-        : '';
-
-      document.getElementById('printTitle').textContent =
-        `Реєстр пестицидів та агрохімікатів — ${tabNames[STATE.activeTab] || ''}`;
-      document.getElementById('printMeta').innerHTML =
-        `<strong>Фільтри:</strong> ${esc(getActiveFiltersDescription())}<br>` +
-        `<strong>Записів у вибірці:</strong> ${total.toLocaleString('uk-UA')}${limitNote} • <strong>Дата друку:</strong> ${nowStr}`;
-
-      if (STATE.activeTab === 'registry') {
-        renderTable(true);
-      } else if (STATE.activeTab === 'crops') {
-        renderCrops(MAX_PRINT_ROWS);
+      const rows = Object.entries(map).sort((a, b) => b[1].total - a[1].total).slice(0, 300);
+      const tbody = document.getElementById('substancesBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted);">Немає даних про діючі речовини у поточній вибірці.</td></tr>';
+        return;
       }
 
-      document.body.classList.remove('print-modal');
-      window.print();
-    }
-
-    function printModalCard() {
-      document.body.classList.add('print-modal');
-      window.print();
-    }
-
-    window.addEventListener('afterprint', () => {
-      document.body.classList.remove('print-modal');
-      if (STATE.activeTab === 'registry') {
-        renderTable(false);
-      } else if (STATE.activeTab === 'crops') {
-        renderCrops(120);
-      }
-    });
-
-    // --- Modal ---
-    window.openModal = function(idx) {
-      const r = STATE.filtered[idx];
-      if (!r) return;
-      document.getElementById('modalTitle').textContent = r.tradeName || 'Без назви';
-      document.getElementById('modalBadges').innerHTML = `
-        ${statusBadge(r.status)}
-        <span class="badge badge-type">${esc(r.type)}</span>
-        ${r.hazardClass ? `<span class="badge badge-class-${r.hazardClass}">Клас небезпечності: ${r.hazardClass}</span>` : ''}
-        <span class="badge badge-class">Аркуш: ${esc(r.period)}</span>
-      `;
-      const fields = [
-        ['Реєстраційний № / Серія', `${r.regNumber} (${r.series || '—'})`],
-        ['Діюча речовина та вміст', r.activeIngredient || '—'],
-        ['Дата видачі', r.regDate || '—'],
-        ['Строк реєстрації до', r.expDate || '—'],
-        ['Заявник та адреса', r.applicant || '—'],
-        ['Виробник препарату', r.producer || '—'],
-        ['Виробник діючої речовини', r.aiProducer || '—'],
-        ['Сфера застосування та норми витрати', r.scope || '—'],
-        ['Примітки та історія змін', r.notes || '—']
-      ];
-      document.getElementById('modalContent').innerHTML = fields.map(([k, v]) => `
-        <div class="detail-label">${esc(k)}</div>
-        <div class="detail-val">${esc(v)}</div>
+      tbody.innerHTML = rows.map(([name, st], i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(name)}</strong></td>
+          <td>${st.total}</td>
+          <td><span class="badge badge-active">${st.active}</span></td>
+          <td><span class="badge badge-expired">${st.inactive}</span></td>
+          <td class="no-print">
+            <button class="btn btn-light" style="padding:4px 10px; font-size:0.78rem;" onclick="filterBySubstance('${escapeHtml(name).replace(/'/g, "\\'")}')">Показати препарати</button>
+          </td>
+        </tr>
       `).join('');
-      document.getElementById('detailModal').classList.add('open');
-    };
+    }
 
-    // --- Export ---
-    function exportData(format) {
-      const rows = STATE.filtered.map(r => ({
-        'Період': r.period,
-        'Реєстраційний №': r.regNumber,
-        'Серія': r.series,
+    function filterBySubstance(name) {
+      document.getElementById('fSearch').value = name;
+      switchTab('registry');
+      applyFilters();
+    }
+
+    // --- Вкладка 4: Підбір за культурою ---
+    function renderCropsTable(forPrint = false) {
+      const tbody = document.getElementById('cropsBody');
+      const limit = forPrint ? MAX_PRINT_ROWS : 200;
+      const slice = STATE.filtered.slice(0, limit);
+
+      if (!slice.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--muted);">Немає препаратів за заданими фільтрами.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = slice.map((r, idx) => `
+        <tr data-idx="${idx}">
+          <td><strong>${escapeHtml(r.tradeName)}</strong><br><span style="font-size:0.76rem; color:var(--muted);">№ ${escapeHtml(r.regNumber || '—')}</span></td>
+          <td>${escapeHtml(r.activeIngredient || '—')}</td>
+          <td><span class="badge badge-type">${escapeHtml(r.type)}</span><div style="margin-top:4px;">${classBadge(r.hazardClass)}</div></td>
+          <td style="white-space:pre-wrap;">${escapeHtml(r.scope || '—')}</td>
+          <td style="white-space:nowrap;">${escapeHtml(r.expDate || '—')}<div style="margin-top:4px;">${statusBadge(r.status)}</div></td>
+        </tr>
+      `).join('');
+    }
+
+    // --- Модальне вікно деталей ---
+    function openDetailModal(record) {
+      if (!record) return;
+      document.getElementById('modalTitle').textContent = record.tradeName || 'Деталі препарату';
+      document.getElementById('modalBadges').innerHTML =
+        `${statusBadge(record.status)} <span class="badge badge-type">${escapeHtml(record.type)}</span> ${classBadge(record.hazardClass)}`;
+
+      const fields = [
+        ['Реєстраційний номер', record.regNumber],
+        ['Серія / Посвідчення', record.series],
+        ['Період реєстру', record.period],
+        ['Дата видачі', record.regDate],
+        ['Строк дії до', record.expDate],
+        ['Діюча речовина', record.activeIngredient],
+        ['Заявник', record.applicant],
+        ['Виробник препарату', record.producer],
+        ['Виробник Д.Р.', record.aiProducer],
+        ['Сфера застосування та норми', record.scope],
+        ['Примітки / Статус скасування', record.notes]
+      ];
+
+      document.getElementById('modalContent').innerHTML = fields
+        .filter(([, val]) => val)
+        .map(([lbl, val]) => `<div class="detail-label">${escapeHtml(lbl)}</div><div class="detail-val">${escapeHtml(val)}</div>`)
+        .join('');
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+      document.body.classList.remove('print-modal');
+    }
+
+    // --- Вкладки ---
+    function switchTab(tabName) {
+      STATE.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabName}`));
+      renderActiveTab();
+    }
+
+    // --- Експорт та друк ---
+    function exportToXlsx() {
+      if (!STATE.filtered.length) return;
+      const data = STATE.filtered.map(r => ({
+        '№ реєстрації': r.regNumber,
         'Торгова назва': r.tradeName,
         'Діюча речовина': r.activeIngredient,
-        'Тип препарату': r.type,
+        'Тип': r.type,
         'Клас небезпечності': r.hazardClass,
-        'Статус': r.status === 'active' ? 'Дійсний' : (r.status === 'revoked' ? 'Анульований' : 'Прострочений'),
+        'Заявник': r.applicant,
+        'Виробник': r.producer,
         'Дата видачі': r.regDate,
         'Діє до': r.expDate,
-        'Заявник': r.applicant,
-        'Виробник препарату': r.producer,
-        'Виробник Д.Р.': r.aiProducer,
+        'Статус': r.status === 'active' ? 'Дійсний' : (r.status === 'revoked' ? 'Анульований' : 'Прострочений'),
         'Сфера застосування': r.scope,
         'Примітки': r.notes
       }));
-      const ws = XLSX.utils.json_to_sheet(rows);
+      const ws = XLSX.utils.json_to_sheet(data);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Вибірка_реєстру');
-      if (format === 'xlsx') {
-        XLSX.writeFile(wb, `pesticides_export_${TODAY_ISO}.xlsx`);
-      } else {
-        const csv = '\uFEFF' + XLSX.utils.sheet_to_csv(ws, { FS: ';' });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `pesticides_export_${TODAY_ISO}.csv`;
-        a.click();
-      }
+      XLSX.utils.book_append_sheet(wb, ws, 'Вибірка реєстру');
+      XLSX.writeFile(wb, `pesticides_selection_${TODAY_ISO}.xlsx`);
+      showToast('Вибірку експортовано у Excel (.xlsx)');
     }
 
-    // --- Events & Boot ---
-    function switchTab(tabId) {
-      STATE.activeTab = tabId;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
-      if (tabId === 'analytics') renderCharts();
+    function exportToCsv() {
+      if (!STATE.filtered.length) return;
+      const headers = ['№ реєстрації', 'Торгова назва', 'Діюча речовина', 'Тип', 'Клас', 'Заявник', 'Дата видачі', 'Діє до', 'Статус', 'Сфера застосування'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(esc).join(';')];
+      STATE.filtered.forEach(r => {
+        lines.push([
+          r.regNumber, r.tradeName, r.activeIngredient, r.type, r.hazardClass,
+          r.applicant, r.regDate, r.expDate, r.status, r.scope
+        ].map(esc).join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pesticides_selection_${TODAY_ISO}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Вибірку експортовано у CSV');
     }
 
+    function printCurrentView() {
+      document.body.classList.remove('print-modal');
+      document.getElementById('printMeta').textContent =
+        `Файл: ${STATE.fileName} | Дата друку: ${TODAY_ISO} | Записів у вибірці: ${STATE.filtered.length.toLocaleString('uk-UA')}` +
+        (STATE.filtered.length > MAX_PRINT_ROWS ? ` (у таблиці показано перші ${MAX_PRINT_ROWS})` : '');
+
+      if (STATE.activeTab === 'registry') renderRegistryTable(true);
+      if (STATE.activeTab === 'crops') renderCropsTable(true);
+
+      setTimeout(() => {
+        window.print();
+        if (STATE.activeTab === 'registry') renderRegistryTable(false);
+        if (STATE.activeTab === 'crops') renderCropsTable(false);
+      }, 150);
+    }
+
+    // --- Прив'язка подій ---
+    document.getElementById('fileInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => handleArrayBuffer(ev.target.result, file.name);
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    const dropzone = document.getElementById('loaderBanner');
+    ['dragenter', 'dragover'].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      dropzone.addEventListener(ev, e => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+      });
+    });
+    dropzone.addEventListener('drop', e => {
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => handleArrayBuffer(ev.target.result, file.name);
+      reader.readAsArrayBuffer(file);
+    });
+
+    // Кнопка повторного відкриття інструкції / завантаження нового файлу
+    document.getElementById('btnShowGuide').addEventListener('click', () => {
+      const panel = document.getElementById('welcomePanel');
+      panel.style.display = panel.style.display === 'none' ? 'grid' : 'none';
+    });
+
+    // Вкладки
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    let searchTimer;
-    document.getElementById('fSearch').addEventListener('input', () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(applyFilters, 180);
+    // Фільтри
+    ['fSearch', 'fYearFrom', 'fYearTo'].forEach(id => {
+      let timer = null;
+      document.getElementById(id).addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(applyFilters, 180);
+      });
     });
-    ['fStatus', 'fPeriod', 'fType', 'fClass', 'fCrop', 'fYearFrom', 'fYearTo'].forEach(id => {
+    ['fStatus', 'fPeriod', 'fType', 'fClass', 'fCrop'].forEach(id => {
       document.getElementById(id).addEventListener('change', applyFilters);
     });
 
     document.getElementById('btnResetFilters').addEventListener('click', () => {
-      ['fSearch', 'fYearFrom', 'fYearTo'].forEach(id => document.getElementById(id).value = '');
-      ['fStatus', 'fPeriod', 'fType', 'fClass', 'fCrop'].forEach(id => document.getElementById(id).value = 'all');
+      document.getElementById('fSearch').value = '';
+      document.getElementById('fStatus').value = 'all';
+      document.getElementById('fPeriod').value = 'all';
+      document.getElementById('fType').value = 'all';
+      document.getElementById('fClass').value = 'all';
+      document.getElementById('fCrop').value = 'all';
+      document.getElementById('fYearFrom').value = '';
+      document.getElementById('fYearTo').value = '';
       applyFilters();
     });
 
-    document.querySelectorAll('thead th[data-sort]').forEach(th => {
+    // Сортування по колонках
+    document.querySelectorAll('#tab-registry thead th[data-sort]').forEach(th => {
       th.addEventListener('click', () => {
         const key = th.dataset.sort;
-        STATE.sortDir = (STATE.sortKey === key && STATE.sortDir === 'asc') ? 'desc' : 'asc';
-        STATE.sortKey = key;
+        if (STATE.sortKey === key) {
+          STATE.sortDir = STATE.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          STATE.sortKey = key;
+          STATE.sortDir = 'asc';
+        }
         sortFiltered();
-        renderTable();
+        renderRegistryTable();
       });
     });
 
+    // Пагінація
+    document.getElementById('btnFirst').addEventListener('click', () => { STATE.page = 1; renderRegistryTable(); });
+    document.getElementById('btnPrev').addEventListener('click', () => { if (STATE.page > 1) { STATE.page--; renderRegistryTable(); } });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      const maxP = Math.ceil(STATE.filtered.length / STATE.pageSize);
+      if (STATE.page < maxP) { STATE.page++; renderRegistryTable(); }
+    });
+    document.getElementById('btnLast').addEventListener('click', () => {
+      STATE.page = Math.max(1, Math.ceil(STATE.filtered.length / STATE.pageSize));
+      renderRegistryTable();
+    });
+
+    // Відкриття модального вікна по кліку на рядок
     document.getElementById('tableBody').addEventListener('click', e => {
       const tr = e.target.closest('tr[data-idx]');
-      if (tr) openModal(Number(tr.dataset.idx));
+      if (!tr) return;
+      openDetailModal(STATE.filtered[Number(tr.dataset.idx)]);
+    });
+    document.getElementById('cropsBody').addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-idx]');
+      if (!tr) return;
+      openDetailModal(STATE.filtered[Number(tr.dataset.idx)]);
     });
 
-    document.getElementById('btnFirst').onclick = () => { STATE.page = 1; renderTable(); };
-    document.getElementById('btnPrev').onclick = () => { if (STATE.page > 1) { STATE.page--; renderTable(); } };
-    document.getElementById('btnNext').onclick = () => { STATE.page++; renderTable(); };
-    document.getElementById('btnLast').onclick = () => { STATE.page = Math.ceil(STATE.filtered.length / STATE.pageSize); renderTable(); };
-
-    document.getElementById('btnCloseModal').onclick = () => document.getElementById('detailModal').classList.remove('open');
+    document.getElementById('btnCloseModal').addEventListener('click', closeDetailModal);
     document.getElementById('detailModal').addEventListener('click', e => {
-      if (e.target.id === 'detailModal') e.target.classList.remove('open');
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+    document.getElementById('btnPrintModal').addEventListener('click', () => {
+      document.body.classList.add('print-modal');
+      setTimeout(() => window.print(), 80);
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-modal');
     });
 
-    document.getElementById('btnPrint').onclick = printCurrentView;
-    document.getElementById('btnPrintSelection').onclick = printCurrentView;
-    document.getElementById('btnPrintModal').onclick = printModalCard;
+    // Кнопки друку та експорту
+    document.getElementById('btnPrint').addEventListener('click', printCurrentView);
+    document.getElementById('btnPrintSelection').addEventListener('click', printCurrentView);
+    document.getElementById('btnExportXlsx').addEventListener('click', exportToXlsx);
+    document.getElementById('btnExportCsv').addEventListener('click', exportToCsv);
 
-    document.getElementById('btnExportXlsx').onclick = () => exportData('xlsx');
-    document.getElementById('btnExportCsv').onclick = () => exportData('csv');
-
-    function handleArrayBuffer(buf, label) {
-      const wb = XLSX.read(buf, { type: 'array', cellDates: true });
-      const records = parseWorkbook(wb);
-      initApp(records, label);
-    }
-
-    document.getElementById('fileInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => handleArrayBuffer(ev.target.result, file.name);
-      reader.readAsArrayBuffer(file);
+    // Автоматична спроба підвантажити file.xlsx, якщо він лежить поруч на веб-сервері
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.protocol.startsWith('http')) {
+        fetch('./file.xlsx')
+          .then(res => {
+            if (!res.ok) throw new Error('not found');
+            return res.arrayBuffer();
+          })
+          .then(buf => handleArrayBuffer(buf, 'file.xlsx'))
+          .catch(() => {
+            // Файл поруч не знайдено — користувач бачить інструкцію та зону завантаження
+          });
+      }
     });
-
-    const banner = document.getElementById('loaderBanner');
-    banner.addEventListener('dragover', e => { e.preventDefault(); banner.classList.add('dragover'); });
-    banner.addEventListener('dragleave', () => banner.classList.remove('dragover'));
-    banner.addEventListener('drop', e => {
-      e.preventDefault();
-      banner.classList.remove('dragover');
-      const file = e.dataTransfer.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => handleArrayBuffer(ev.target.result, file.name);
-      reader.readAsArrayBuffer(file);
-    });
-
-    // Вкажіть точну назву вашого файлу джерела, якщо ви його перейменували:
-    const SOURCE_FILE = 'file.xlsx';
-
-    fetch(`./${encodeURIComponent(SOURCE_FILE)}`)
-      .then(res => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.arrayBuffer();
-      })
-      .then(buf => handleArrayBuffer(buf, `${SOURCE_FILE} (автозавантаження)`))
-      .catch(() => {
-        document.getElementById('loaderTitle').textContent = `Завантажте файл реєстру (${SOURCE_FILE})`;
-      });
   </script>
 </body>
 </html>
